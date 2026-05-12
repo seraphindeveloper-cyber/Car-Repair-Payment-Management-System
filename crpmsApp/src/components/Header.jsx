@@ -5,8 +5,8 @@ function Header() {
   const navigate = useNavigate();
 
   const logout = () => {
-    
-    navigate("/login");
+    localStorage.removeItem("user");
+  navigate("/login", { replace: true });
   };
 
   return (

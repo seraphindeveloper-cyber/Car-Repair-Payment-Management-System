@@ -24,8 +24,9 @@ function Bookservice() {
                     <Link to="/Steps">
                         <button className="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded text-white font-semibold"
                         >
-                            Register Your Car
-                        </button></Link><Outlet />
+                            Register Car
+                        </button></Link><Outlet /><br />
+                    <span className='font-extrabold'>already registered? <span><Link className='text-xl text-yellow-700  underline' to="/SelectCar">Select Your Car</Link></span></span>
                 </div><br /><br /><br /><br />
 
 
@@ -34,32 +35,23 @@ function Bookservice() {
                         Follow these simple steps to get your car serviced:
                     </p>
                 </div>
+                <div className="mt-8 bg-gray-700 rounded-xl bg-gray-900/80  mx-auto w-full mb-8 text-center text-sm text-gray-300">
 
+            <h3 className="font-bold text-white mb-2">
+              Why Register & select your car?
+            </h3>
 
-                <div className="grid grid-cols-1 rounded-full bg-gray-900/70  w-full mb-8 text-center">
+            <ul className="space-y-1">
+              <li>✔ Faster service booking</li>
+              <li>✔ Track repair history</li>
+              <li>✔ Manage payments easily</li>
+              <li>✔ Access previous service records</li>
+            </ul>
 
-                    <div className="bg-gray-900/70 p-1 rounded shadow">
-                        <span className="font-semibold">1️⃣ Register your Car</span>
-                        <p className="text-gray-400 text-sm">Please share your vehicle’s specific make, model, and year to help us tailor our service to your ca</p>
-                    </div>
+          </div>
 
-                    <div className="bg-gray-900/70p-1 rounded shadow">
-                        <span className="font-semibold">2️⃣ Select Service</span>
-                        <p className="text-gray-400 text-sm">Select the specific maintenance or repair service your vehicle requires from our comprehensive menu. Our expert team is ready to provide the professional care your car deserves to stay in peak condition.</p>
-                    </div>
-
-                    <div className="bg-gray-900/70 p-1 rounded shadow">
-                        <span className="font-semibold">3️⃣ Review Summary</span>
-                        <p className="text-gray-400 text-sm">Please take a moment to carefully review your service selection and vehicle information to ensure everything is correct. Once you’ve verified the summary, proceed to confirm your booking and secure your appointment.
-                        </p>
-                    </div>
-
-                    <div className="bg-gray-900/70 p-1 rounded shadow">
-                        <span className="font-semibold">4️⃣ Finish Booking</span>
-                        <p className="text-gray-400 text-sm">Submit and save your booking</p>
-                    </div>
-
-                </div>
+                
+             
                 <Footer />
             </div>
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import Header from "./Header";
 
 function Steps() {
     const [step, setStep] = useState(1);
@@ -13,7 +14,6 @@ function Steps() {
         driver_phone: "",
         manufactured_year: "",
         mechanic_name: "",
-        user_id: "",
         serviceCode: ""
     });
 
@@ -39,6 +39,7 @@ function Steps() {
         try {
             await axios.post("http://localhost:3000/addcar", data);
             next();
+            alert("Car saved successfully! 🚗 Next");
         } catch (err) {
             console.error(err);
             alert("Failed to save car");
@@ -62,20 +63,22 @@ function Steps() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
+        <><Header />
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-700 to-gray-800">
 
-            <div className="w-full max-w-md rounded-xl text-white border-2 w-full shadow-2xl p-6">
+            <div className=" w-1/2 mx-auto rounded-xl text-white border-3  shadow-2xl p-8">
 
 
                 <h2 className="text-2xl font-bold text-center mb-2">
                     Book Car Service 🚗
                 </h2>
 
-                {/* STEP INDICATOR */}
+                
                 <div className="flex justify-between mb-6 text-sm font-medium">
                     <span className={step >= 1 ? "text-blue-600" : "text-gray-400"}>Car <hr className="w-38" /></span>
-                    <span className={step >= 2 ? "text-blue-600" : "text-gray-400"}>Service <hr className="w-30" /></span>
-                    <span className={step === 3 ? "text-blue-600" : "text-gray-400"}>Confirm<hr className="w-30" /></span>
+                    <span className={step >= 2 ? "text-blue-600" : "text-gray-400"}>Car <hr className="w-38" /></span>
+                    <span className={step >= 3 ? "text-blue-600" : "text-gray-400"}>Service <hr className="w-30" /></span>
+                    <span className={step === 4 ? "text-blue-600" : "text-gray-400"}>Confirm<hr className="w-30" /></span>
                 </div>
 
                 {/* STEP 1 */}
@@ -84,11 +87,24 @@ function Steps() {
                         <input name="plateNumber" placeholder="Plate Number" onChange={handleChange} className="border p-1.5 rounded focus:ring-2 bg-gray-900 focus:ring-blue-400" />
                         <input name="type" placeholder="Car Type" onChange={handleChange} className="border p-2 rounded focus:ring-2 bg-gray-900 focus:ring-blue-400" />
                         <input name="model" placeholder="Model" onChange={handleChange} className="border p-2 rounded focus:ring-2 bg-gray-900 focus:ring-blue-400" />
+                        <div className="flex justify-between mt-4">
+                            <button onClick={back} className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded">
+                                ← Back
+                            </button>
+
+                            <button onClick={next} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+                )}
+                {step === 2 && (
+                    <div className="flex   flex-col gap-3">
                         <input name="driver_phone" placeholder="Driver Phone" onChange={handleChange} className="border p-2 rounded focus:ring-2 bg-gray-900 focus:ring-blue-400" />
                         <label htmlFor="">manufactured_year:</label>
                         <input placeholder="" name="manufactured_year" type="date" onChange={handleChange} className="border p-1.5 rounded focus:ring-2 bg-gray-900 focus:ring-blue-400" />
                         <input name="mechanic_name" placeholder="Mechanic Name" onChange={handleChange} className="border p-2 rounded focus:ring-2 bg-gray-900 focus:ring-blue-400" />
-                        <input name="user_id" placeholder="Driver ID" onChange={handleChange} className="border p-2 rounded focus:ring-2 bg-gray-900 focus:ring-blue-400" />
+                    
 
                         <button onClick={saveCar} className="bg-blue-600 hover:bg-blue-700 text-white py-2 rounded mt-2 transition">
                             Save Car & Continue →
@@ -97,7 +113,7 @@ function Steps() {
                 )}
 
                 {/* STEP 2 */}
-                {step === 2 && (
+                {step === 3 && (
                     <div className="flex flex-col gap-3">
 
                         <label className="text-sm font-semibold text-gray-600">
@@ -130,8 +146,8 @@ function Steps() {
                     </div>
                 )}
 
-                
-                {step === 3 && (
+
+                {step === 4 && (
                     <div className="flex flex-col gap-3 text-center">
 
                         <h3 className="font-bold text-lg">Confirm Booking</h3>
@@ -156,6 +172,7 @@ function Steps() {
 
             </div>
         </div>
+        </>
     );
 }
 

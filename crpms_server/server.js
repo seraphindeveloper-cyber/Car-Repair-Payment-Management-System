@@ -116,8 +116,8 @@ manufactured_year,
 mechanic_name,
 user_id
 }=req.body;
-const sql="INSERT INTO car (plateNumber, type, model, driver_phone, manufactured_year, mechanic_name, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)";
-db.query(sql,[plateNumber, type, model, driver_phone, manufactured_year, mechanic_name, user_id], (err, result) => {
+const sql="INSERT INTO car (plateNumber, type, model, driver_phone, manufactured_year, mechanic_name) VALUES (?, ?, ?, ?, ?, ?)";
+db.query(sql,[plateNumber, type, model, driver_phone, manufactured_year, mechanic_name], (err, result) => {
   if (err) {
     console.log(err);
     return res.status(500).json(err); 
@@ -249,13 +249,27 @@ app.put('/updatecar/:plateNumber', (req, res) => {
 });
 app.get('/servicesrecord', (req, res) => {
 
-  const sql = "SELECT * FROM servicesrecord";
+  const sql = `
+    SELECT 
+      servicesrecord.recordNumber,
+      servicesrecord.serviceDate,
+      servicesrecord.serviceCode,
+      services.serviceName,
+      services.servicePrice,
+      servicesrecord.plateNumber
+    FROM servicesrecord
+    JOIN services
+    ON servicesrecord.serviceCode = services.serviceCode
+  `;
 
   db.query(sql, (err, result) => {
-    if (err) return res.status(500).json(err);
+
+    if (err) {
+      return res.status(500).json(err);
+    }
+
     res.json(result);
   });
-
 });
 app.post('/payment', (req, res) => {
 
@@ -304,6 +318,46 @@ app.get('/report', (req, res) => {
     res.json(result);
 
   });
+
+});
+
+app.post('/addservice', (req, res) => {
+  const {
+    serviceCode,
+    serviceName,
+    servicePrice
+  } = req.body;
+
+
+  const sql = `
+    INSERT INTO services
+    (serviceCode, serviceName, servicePrice)
+    VALUES (?, ?, ?)
+  `;
+
+ 
+  db.query(
+    sql,
+    [serviceCode, serviceName, servicePrice],
+    (err, result) => {
+
+      if (err) {
+        console.error(err);
+
+        return res.status(500).json({
+          success: false,
+          message: "Failed to add service"
+        });
+      }
+
+      
+      res.json({
+        success: true,
+        message: "Service added successfully"
+      });
+
+    }
+  );
 
 });
 app.listen(PORT, () => {

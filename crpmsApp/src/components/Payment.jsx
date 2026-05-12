@@ -21,12 +21,32 @@ function Payment() {
             .catch(err => console.error(err));
     }, []);
 
-    const handleChange = (e) => {
+  const handleChange = (e) => {
+
+    const { name, value } = e.target;
+
+    if (name === "recordNumber") {
+
+        const selectedRecord = records.find(
+            (r) => r.recordNumber == value
+        );
+
         setForm({
             ...form,
-            [e.target.name]: e.target.value
+            recordNumber: value,
+            amountPaid: selectedRecord
+                ? selectedRecord.servicePrice
+                : ""
         });
-    };
+
+    } else {
+
+        setForm({
+            ...form,
+            [name]: value
+        });
+    }
+};
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -81,7 +101,7 @@ function Payment() {
 
                         {records.map((r) => (
                             <option key={r.recordNumber} value={r.recordNumber}>
-                                Record #{r.recordNumber}, serviceCode: {r.serviceCode} -Car {r.plateNumber}
+                                Record #{r.recordNumber}, serviceCode: {r.serviceCode} -Car {r.plateNumber} - {r.serviceName} ({r.servicePrice} RWF)
                             </option>
                         ))}
                     </select>
@@ -91,6 +111,7 @@ function Payment() {
                         type="number"
                         name="amountPaid"
                         value={form.amountPaid}
+                        readOnly
                         onChange={handleChange}
                         placeholder="Amount Paid (RWF)"
                         className="p-2 rounded bg-gray-700 border"

@@ -11,6 +11,9 @@ import UpdateCar from './components/Updatecar';
 import Payment from './components/Payment';
 import Reports from './components/Reports';
 import ProtectedRoute from './components/ProtectedRoute';
+import CarForm from './components/CarForm';
+import SelectCar from './components/Selectcar';
+import AddService from './components/Addservice';
 
 
 function App() {
@@ -33,6 +36,9 @@ function App() {
             <Route path="/updatecar/:plateNumber" element={<ProtectedRoute><UpdateCar /></ProtectedRoute>} />
             <Route path="/Payment" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
             <Route path="/Reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
+            <Route path="/CarForm" element={<ProtectedRoute><CarForm /></ProtectedRoute>} />
+            <Route path="/SelectCar" element={<ProtectedRoute><SelectCar /></ProtectedRoute>} />
+            <Route path="/AddService" element={<ProtectedRoute><AddService /></ProtectedRoute>} />
 
 
           </Routes>
