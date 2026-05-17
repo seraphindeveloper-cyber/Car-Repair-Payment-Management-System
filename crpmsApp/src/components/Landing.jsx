@@ -1,62 +1,418 @@
-import React from 'react'
+import React from "react";
 import { Link } from "react-router-dom";
 
 function Landing() {
-  return (<>
-    <div className="min-h-screen bg-slate-950 text-slate-100 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.18),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(34,197,94,0.14),transparent_28%)]">
-      <nav className="bg-slate-900/90 border-b border-slate-700 backdrop-blur-xl shadow-2xl">
-        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4 p-4 md:p-5">
-          <div>
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">SMART PARK CRPMS</h1>
-            <p className="text-slate-400 text-sm md:text-base">Digital repair intake, payments, and reporting for SMART PARK garage.</p>
+
+  return (
+
+    <div
+      className="
+        relative
+        min-h-screen
+        text-white
+        overflow-hidden
+      "
+    >
+
+      {/* FULL BACKGROUND IMAGE */}
+      <div
+        className="
+          absolute
+          inset-0
+          bg-[url('car1.jpg')]
+          bg-cover
+          bg-center
+          bg-no-repeat
+        "
+      ></div>
+
+      {/* DARK OVERLAY */}
+      <div
+        className="
+          absolute
+          inset-0
+          bg-black/50
+          backdrop-blur-[2px]
+        "
+      ></div>
+
+      {/* NAVBAR */}
+      <nav
+        className="
+          relative
+          z-20
+          border-b
+          border-white/10
+          bg-black/30
+          backdrop-blur-xl
+          sticky
+          top-0
+        "
+      >
+
+        <div
+          className="
+            max-w-7xl
+            mx-auto
+            px-4
+            sm:px-6
+            lg:px-8
+            py-4
+            flex
+            items-center
+            justify-between
+          "
+        >
+
+          {/* LOGO */}
+          <div className="flex items-center gap-3">
+
+            <div
+              className="
+                w-12
+                h-12
+                rounded-full
+                bg-amber-500
+                flex
+                items-center
+                justify-center
+                text-2xl
+                shadow-lg
+              "
+            >
+              🚗
+            </div>
+
+            <div>
+
+              <h1
+                className="
+                  text-xl
+                  sm:text-2xl
+                  font-black
+                  tracking-wide
+                "
+              >
+                CRPMS
+              </h1>
+
+              <p className="text-xs text-gray-300">
+                Car Repair Management System
+              </p>
+
+            </div>
+
           </div>
-          <div className="flex flex-wrap gap-3 text-sm md:text-base">
 
+          {/* NAVIGATION */}
+          <div className="flex items-center gap-3">
 
-            <Link to="/registration" className="hover:text-blue-400 transition">registration</Link>
-            <Link to="/Login" className="hover:text-blue-400 transition">Login</Link>
-          </div>
-        </div>
-      </nav>
+            <Link to="/login">
 
-      <main className="container bg-[url('car1.jpg')] bg-cover bg-center text-white mx-auto  p-4 md:p-8">
-        <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
+              <button
+                className="
+                  px-4
+                  py-2
+                  rounded-xl
+                  border
+                  border-white/20
+                  hover:bg-white/10
+                  transition
+                  text-sm
+                  sm:text-base
+                "
+              >
+                Login
+              </button>
 
-          <h1 className="text-3xl font-bold mb-4">
-            🚗 CRPMS - Car Repair Payment Management System
-          </h1>
+            </Link>
 
-          <p className="text-white mb-6 max-w-md">
-            Manage your car repairs and payments بسهولة. Track service records,
-            monitor expenses, and stay organized—all in one place.
-          </p>
-
-          <div className="flex gap-4">
             <Link to="/registration">
-              <button className="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700">
+
+              <button
+                className="
+                  px-4
+                  sm:px-5
+                  py-2
+                  rounded-xl
+                  bg-amber-500
+                  hover:bg-amber-600
+                  text-black
+                  font-bold
+                  transition
+                  shadow-lg
+                  text-sm
+                  sm:text-base
+                "
+              >
                 Get Started
               </button>
+
+            </Link>
+
+          </div>
+
+        </div>
+
+      </nav>
+
+      {/* HERO SECTION */}
+      <section
+        className="
+          relative
+          z-10
+          min-h-screen
+          flex
+          items-center
+          justify-center
+          px-4
+          py-10
+        "
+      >
+
+        <div
+          className="
+            max-w-5xl
+            text-center
+          "
+        >
+
+          {/* TOP BADGE */}
+          <div
+            className="
+              inline-flex
+              items-center
+              gap-2
+              bg-white/10
+              border
+              border-white/20
+              px-5
+              py-2
+              rounded-full
+              text-sm
+              text-amber-400
+              backdrop-blur-lg
+              mb-8
+            "
+          >
+            🚘 Smart Digital Garage Platform
+          </div>
+
+          {/* TITLE */}
+          <h1
+            className="
+              text-4xl
+              sm:text-5xl
+              lg:text-7xl
+              font-black
+              leading-tight
+              mb-6
+            "
+          >
+            Modern Car Repair &
+            <span className="text-amber-400">
+              {" "}Payment
+            </span>
+            <br />
+            Management System
+          </h1>
+
+          {/* DESCRIPTION */}
+          <p
+            className="
+              text-gray-300
+              text-lg
+              sm:text-xl
+              leading-relaxed
+              max-w-3xl
+              mx-auto
+              mb-10
+            "
+          >
+            CRPMS helps garages and repair centers manage vehicle
+            registration, repair services, payments, customer records,
+            and smart reporting from one powerful dashboard.
+          </p>
+
+          {/* BUTTONS */}
+          <div
+            className="
+              flex
+              flex-col
+              sm:flex-row
+              justify-center
+              gap-4
+              mb-14
+            "
+          >
+
+            <Link to="/registration">
+
+              <button
+                className="
+                  w-full
+                  sm:w-auto
+                  bg-amber-500
+                  hover:bg-amber-600
+                  text-black
+                  font-bold
+                  px-8
+                  py-4
+                  rounded-2xl
+                  transition
+                  shadow-2xl
+                "
+              >
+                Start Managing →
+              </button>
+
             </Link>
 
             <Link to="/login">
-              <button className="bg-gray-300 text-black px-5 py-2 rounded hover:bg-gray-400">
-                Login
+
+              <button
+                className="
+                  w-full
+                  sm:w-auto
+                  border
+                  border-white/20
+                  hover:bg-white/10
+                  px-8
+                  py-4
+                  rounded-2xl
+                  transition
+                  font-semibold
+                  backdrop-blur-lg
+                "
+              >
+                Login to Dashboard
               </button>
+
             </Link>
+
           </div>
 
-          <div className="mt-10 text-sm text-gray-500">
-            <p>✔ Track repairs</p>
-            <p>✔ Manage payments</p>
-            <p>✔ Stay organized</p>
+          {/* FEATURES */}
+          <div
+            className="
+              grid
+              grid-cols-1
+              sm:grid-cols-2
+              lg:grid-cols-4
+              gap-5
+            "
+          >
+
+            <div
+              className="
+                bg-white/10
+                backdrop-blur-xl
+                border
+                border-white/10
+                rounded-2xl
+                p-6
+                hover:bg-white/15
+                transition
+              "
+            >
+              <h3 className="font-bold text-amber-400 mb-2">
+                🚗 Vehicle Management
+              </h3>
+
+              <p className="text-sm text-gray-300">
+                Register and manage customer vehicles professionally.
+              </p>
+            </div>
+
+            <div
+              className="
+                bg-white/10
+                backdrop-blur-xl
+                border
+                border-white/10
+                rounded-2xl
+                p-6
+                hover:bg-white/15
+                transition
+              "
+            >
+              <h3 className="font-bold text-blue-400 mb-2">
+                🔧 Service Booking
+              </h3>
+
+              <p className="text-sm text-gray-300">
+                Book repair services and track repair progress.
+              </p>
+            </div>
+
+            <div
+              className="
+                bg-white/10
+                backdrop-blur-xl
+                border
+                border-white/10
+                rounded-2xl
+                p-6
+                hover:bg-white/15
+                transition
+              "
+            >
+              <h3 className="font-bold text-green-400 mb-2">
+                💳 Payment Tracking
+              </h3>
+
+              <p className="text-sm text-gray-300">
+                Monitor invoices and financial transactions easily.
+              </p>
+            </div>
+
+            <div
+              className="
+                bg-white/10
+                backdrop-blur-xl
+                border
+                border-white/10
+                rounded-2xl
+                p-6
+                hover:bg-white/15
+                transition
+              "
+            >
+              <h3 className="font-bold text-purple-400 mb-2">
+                📊 Smart Reports
+              </h3>
+
+              <p className="text-sm text-gray-300">
+                Generate reports and system analytics instantly.
+              </p>
+            </div>
+
           </div>
 
         </div>
-      </main>
-    </div>
 
-  </>
-  )
+      </section>
+
+      {/* FOOTER */}
+      <footer
+        className="
+          relative
+          z-10
+          border-t
+          border-white/10
+          bg-black/30
+          backdrop-blur-xl
+          py-6
+          text-center
+          text-sm
+          text-gray-400
+        "
+      >
+        © 2026 CRPMS — Car Repair & Payment Management System
+      </footer>
+
+    </div>
+  );
 }
 
-export default Landing
+export default Landing;

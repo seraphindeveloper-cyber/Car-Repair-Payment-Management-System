@@ -134,14 +134,6 @@ function UpdateCar() {
           className="border p-2 rounded bg-gray-900"
         />
 
-        <input
-          name="user_id"
-          value={form.user_id}
-          onChange={handleChange}
-          placeholder="User ID"
-          className="border p-2 rounded bg-gray-900"
-        />
-
         <button
           type="submit"
           className="bg-blue-600 hover:bg-blue-700 py-2 rounded mt-3 transition"

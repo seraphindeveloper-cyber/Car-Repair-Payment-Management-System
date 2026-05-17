@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.1.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 04, 2026 at 05:27 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.0.30
+-- Generation Time: May 14, 2026 at 02:04 PM
+-- Server version: 10.4.18-MariaDB
+-- PHP Version: 8.0.3
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -35,7 +35,7 @@ CREATE TABLE `car` (
   `manufactured_year` date DEFAULT NULL,
   `mechanic_name` varchar(30) DEFAULT NULL,
   `user_id` int(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `car`
@@ -43,7 +43,9 @@ CREATE TABLE `car` (
 
 INSERT INTO `car` (`plateNumber`, `type`, `model`, `driver_phone`, `manufactured_year`, `mechanic_name`, `user_id`) VALUES
 ('RW01R', 'toyota', 'corolla', 794954648, '2026-05-03', 'OIL change', 4),
-('RW02R', 'BMW', 'BMW', 794954648, '2026-05-03', 'OIL change', 5);
+('RW02R', 'BMW', 'BMW', 794954648, '2026-05-03', 'OIL change', 5),
+('RW40R', 'toyota', 'corolla', 794954648, '2026-05-07', 'brake repair', NULL),
+('RW50R', 'toyota', 'corolla', 794954648, '2026-05-07', 'brake repair', NULL);
 
 -- --------------------------------------------------------
 
@@ -56,7 +58,18 @@ CREATE TABLE `payment` (
   `amountPaid` float DEFAULT NULL,
   `paymentDate` date DEFAULT NULL,
   `recordNumber` int(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `payment`
+--
+
+INSERT INTO `payment` (`paymentNumber`, `amountPaid`, `paymentDate`, `recordNumber`) VALUES
+(1, 20, '2026-05-13', 1),
+(2, 20, '2026-05-13', 2),
+(3, 40000, '2026-05-13', 3),
+(4, 19998, '2026-05-13', 4),
+(5, 40000, '2026-05-13', 5);
 
 -- --------------------------------------------------------
 
@@ -68,7 +81,7 @@ CREATE TABLE `services` (
   `serviceCode` varchar(50) NOT NULL,
   `serviceName` varchar(20) DEFAULT NULL,
   `servicePrice` float DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `services`
@@ -76,7 +89,9 @@ CREATE TABLE `services` (
 
 INSERT INTO `services` (`serviceCode`, `serviceName`, `servicePrice`) VALUES
 ('001', 'Brake Repair and Ins', 20),
-('002', 'Oil Change and Filte', 20);
+('002', 'Oil Change and Filte', 20),
+('003', 'engine repair', 19998),
+('004', 'Tire repair', 40000);
 
 -- --------------------------------------------------------
 
@@ -87,8 +102,22 @@ INSERT INTO `services` (`serviceCode`, `serviceName`, `servicePrice`) VALUES
 CREATE TABLE `servicesrecord` (
   `recordNumber` int(50) NOT NULL,
   `serviceDate` date DEFAULT NULL,
-  `serviceCode` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `serviceCode` varchar(50) NOT NULL,
+  `plateNumber` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `servicesrecord`
+--
+
+INSERT INTO `servicesrecord` (`recordNumber`, `serviceDate`, `serviceCode`, `plateNumber`) VALUES
+(1, '2026-05-13', '002', 'RW01R'),
+(2, '2026-05-13', '002', 'RW50R'),
+(3, '2026-05-13', '004', 'RW40R'),
+(4, '2026-05-13', '003', 'RW50R'),
+(5, '2026-05-13', '004', 'RW40R'),
+(6, '2026-05-13', '003', 'RW40R'),
+(7, '2026-05-14', '001', 'RW40R');
 
 -- --------------------------------------------------------
 
@@ -100,7 +129,7 @@ CREATE TABLE `users` (
   `user_id` int(50) NOT NULL,
   `user_name` varchar(30) NOT NULL,
   `password` varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `users`
@@ -140,7 +169,8 @@ ALTER TABLE `services`
 --
 ALTER TABLE `servicesrecord`
   ADD PRIMARY KEY (`recordNumber`),
-  ADD KEY `serviceCode` (`serviceCode`);
+  ADD KEY `serviceCode` (`serviceCode`),
+  ADD KEY `fk_plateNumber` (`plateNumber`);
 
 --
 -- Indexes for table `users`
@@ -156,13 +186,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `payment`
 --
 ALTER TABLE `payment`
-  MODIFY `paymentNumber` int(50) NOT NULL AUTO_INCREMENT;
+  MODIFY `paymentNumber` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `servicesrecord`
 --
 ALTER TABLE `servicesrecord`
-  MODIFY `recordNumber` int(50) NOT NULL AUTO_INCREMENT;
+  MODIFY `recordNumber` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -175,12 +205,6 @@ ALTER TABLE `users`
 --
 
 --
--- Constraints for table `car`
---
-ALTER TABLE `car`
-  ADD CONSTRAINT `car_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
-
---
 -- Constraints for table `payment`
 --
 ALTER TABLE `payment`
@@ -190,6 +214,7 @@ ALTER TABLE `payment`
 -- Constraints for table `servicesrecord`
 --
 ALTER TABLE `servicesrecord`
+  ADD CONSTRAINT `fk_plateNumber` FOREIGN KEY (`plateNumber`) REFERENCES `car` (`plateNumber`),
   ADD CONSTRAINT `servicesrecord_ibfk_1` FOREIGN KEY (`serviceCode`) REFERENCES `services` (`serviceCode`);
 COMMIT;
 

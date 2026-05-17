@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const mysql = require('mysql2');
-const bcrypt= require('bcrypt');
+const bcrypt = require('bcrypt');
 const app = express();
 const PORT = 3000;
 
@@ -11,59 +11,59 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-const db=mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password:'',
-    database:'CRPMS'
+const db = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'CRPMS'
 });
 
-db.connect((err)=>{
-    if(err){
+db.connect((err) => {
+  if (err) {
     console.log('database connection failed', err);
     return;
-    }
-    console.log('database connected well👌👌')
+  }
+  console.log('database connected well👌👌')
 })
-app.get('/',(req,res)=>{
-    res.send('welcome to home page');
+app.get('/', (req, res) => {
+  res.send('welcome to home page');
 });
 app.post('/registration', async (req, res) => {
-    const { user_name, password } = req.body;
+  const { user_name, password } = req.body;
 
-    
-    const checkSql = "SELECT * FROM users WHERE user_name = ?";
-    
-    db.query(checkSql, [user_name], async (err, data) => {
-        if (err) return res.status(500).json(err);
-        
-        if (data.length > 0) {
-            return res.status(400).send('Username already exists');
-        }
 
-    
-        const hashedpassword = await bcrypt.hash(password, 10);
-        const insertSql = "INSERT INTO users (user_name, password) VALUES (?, ?)";
+  const checkSql = "SELECT * FROM users WHERE user_name = ?";
 
-        db.query(insertSql, [user_name, hashedpassword], (err, result) => {
-            if (err) return res.status(500).json(err);
-            res.send('Data inserted successfully');
-        });
+  db.query(checkSql, [user_name], async (err, data) => {
+    if (err) return res.status(500).json(err);
+
+    if (data.length > 0) {
+      return res.status(400).send('Username already exists');
+    }
+
+
+    const hashedpassword = await bcrypt.hash(password, 10);
+    const insertSql = "INSERT INTO users (user_name, password) VALUES (?, ?)";
+
+    db.query(insertSql, [user_name, hashedpassword], (err, result) => {
+      if (err) return res.status(500).json(err);
+      res.send('Data inserted successfully');
     });
+  });
 });
 
-app.get('/services',(req,res)=>{
-    const sql="SELECT * FROM services";
-    db.query(sql, (err,result)=>{
-        if (err) {
-            res.status(500).json(err);
-        }
-        res.json(result);
-    })
+app.get('/services', (req, res) => {
+  const sql = "SELECT * FROM services";
+  db.query(sql, (err, result) => {
+    if (err) {
+      res.status(500).json(err);
+    }
+    res.json(result);
+  })
 });
-app.get('/cars',(req,res)=>{
-  const sql="SELECT * FROM car";
-  db.query(sql, (err,result)=>{
+app.get('/cars', (req, res) => {
+  const sql = "SELECT * FROM car";
+  db.query(sql, (err, result) => {
     if (err) {
       res.status(500).json(err);
     }
@@ -80,7 +80,7 @@ app.post('/login', (req, res) => {
       return res.status(500).json(err);
     }
 
-  
+
     if (result.length === 0) {
       return res.json({
         success: false,
@@ -90,7 +90,7 @@ app.post('/login', (req, res) => {
 
     const user = result[0];
 
-    
+
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (isMatch) {
@@ -107,24 +107,24 @@ app.post('/login', (req, res) => {
     }
   });
 });
-app.post('/addcar',(req,res)=>{
-    const {plateNumber,
-type,
-model,
-driver_phone,
-manufactured_year,
-mechanic_name,
-user_id
-}=req.body;
-const sql="INSERT INTO car (plateNumber, type, model, driver_phone, manufactured_year, mechanic_name) VALUES (?, ?, ?, ?, ?, ?)";
-db.query(sql,[plateNumber, type, model, driver_phone, manufactured_year, mechanic_name], (err, result) => {
-  if (err) {
-    console.log(err);
-    return res.status(500).json(err); 
-  }
+app.post('/addcar', (req, res) => {
+  const { plateNumber,
+    type,
+    model,
+    driver_phone,
+    manufactured_year,
+    mechanic_name,
+    user_id
+  } = req.body;
+  const sql = "INSERT INTO car (plateNumber, type, model, driver_phone, manufactured_year, mechanic_name) VALUES (?, ?, ?, ?, ?, ?)";
+  db.query(sql, [plateNumber, type, model, driver_phone, manufactured_year, mechanic_name], (err, result) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json(err);
+    }
 
-  res.json({ message: "Car added successfully" });
-});
+    res.json({ message: "Car added successfully" });
+  });
 });
 app.post('/servicesrecord', (req, res) => {
   const { serviceCode, serviceDate, plateNumber } = req.body;
@@ -134,7 +134,7 @@ app.post('/servicesrecord', (req, res) => {
     VALUES (?, ?, ?)
   `;
 
-  db.query(sql, [serviceDate,serviceCode,plateNumber], (err, result) => {
+  db.query(sql, [serviceDate, serviceCode, plateNumber], (err, result) => {
     if (err) return res.status(500).json(err);
 
     res.json({
@@ -143,40 +143,62 @@ app.post('/servicesrecord', (req, res) => {
     });
   });
 });
-app.delete('/deletecar/:plateNumber', (req, res) => {
+app.delete("/deletecar/:plateNumber", (req, res) => {
 
-  const { plateNumber } = req.params;
+  const plateNumber = req.params.plateNumber;
 
-  console.log("DELETE HIT:", plateNumber);
+  // DELETE PAYMENTS FIRST
+  const deletePayments = `
+    DELETE p
+    FROM payment p
+    JOIN servicesrecord sr
+    ON p.recordNumber = sr.recordNumber
+    WHERE sr.plateNumber = ?
+  `;
 
-  const sql = "DELETE FROM car WHERE plateNumber = ?";
-
-  db.query(sql, [plateNumber], (err, result) => {
+  db.query(deletePayments, [plateNumber], (err) => {
 
     if (err) {
       console.log(err);
-
-      return res.status(500).json({
-        success: false,
-        error: err
-      });
+      return res.status(500).json(err);
     }
 
-    console.log("RESULT:", result);
+    // DELETE SERVICE RECORDS
+    const deleteRecords = `
+      DELETE FROM servicesrecord
+      WHERE plateNumber = ?
+    `;
 
-    if (result.affectedRows === 0) {
-      return res.status(404).json({
-        success: false,
-        message: "Car not found"
+    db.query(deleteRecords, [plateNumber], (err) => {
+
+      if (err) {
+        console.log(err);
+        return res.status(500).json(err);
+      }
+
+      // DELETE CAR
+      const deleteCar = `
+        DELETE FROM car
+        WHERE plateNumber = ?
+      `;
+
+      db.query(deleteCar, [plateNumber], (err, result) => {
+
+        if (err) {
+          console.log(err);
+          return res.status(500).json(err);
+        }
+
+        res.json({
+          message: "Car deleted successfully"
+        });
+
       });
-    }
 
-    res.json({
-      success: true,
-      message: "Car deleted successfully"
     });
 
   });
+
 });
 app.get('/car/:plateNumber', (req, res) => {
 
@@ -293,18 +315,31 @@ app.post('/payment', (req, res) => {
 });
 app.get('/report', (req, res) => {
 
-  const sql = `
+  const date = req.query.date;
+
+  let sql = `
     SELECT 
       c.plateNumber,
       c.type,
       c.model,
-      sr.serviceDate,
+      DATE_FORMAT(sr.serviceDate, '%Y-%m-%d') AS serviceDate,
       sr.serviceCode,
       p.amountPaid,
-      p.paymentDate
+      DATE_FORMAT(p.paymentDate, '%Y-%m-%d') AS paymentDate
     FROM car c
-    JOIN servicesrecord sr ON c.plateNumber = sr.plateNumber
-    LEFT JOIN payment p ON sr.recordNumber = p.recordNumber
+    JOIN servicesrecord sr 
+      ON c.plateNumber = sr.plateNumber
+    LEFT JOIN payment p 
+      ON sr.recordNumber = p.recordNumber
+  `;
+
+  if (date) {
+    sql += `
+      WHERE DATE(sr.serviceDate) = '${date}'
+    `;
+  }
+
+  sql += `
     ORDER BY sr.serviceDate DESC
   `;
 
@@ -315,7 +350,21 @@ app.get('/report', (req, res) => {
       return res.status(500).json(err);
     }
 
-    res.json(result);
+    const totalPaid = result.reduce(
+      (sum, item) =>
+        sum + (Number(item.amountPaid) || 0),
+      0
+    );
+
+    const carsPaid = result.filter(
+      item => item.amountPaid
+    ).length;
+
+    res.json({
+      report: result,
+      totalPaid,
+      carsPaid
+    });
 
   });
 
@@ -335,7 +384,7 @@ app.post('/addservice', (req, res) => {
     VALUES (?, ?, ?)
   `;
 
- 
+
   db.query(
     sql,
     [serviceCode, serviceName, servicePrice],
@@ -350,7 +399,7 @@ app.post('/addservice', (req, res) => {
         });
       }
 
-      
+
       res.json({
         success: true,
         message: "Service added successfully"
@@ -359,6 +408,126 @@ app.post('/addservice', (req, res) => {
     }
   );
 
+});
+// GET ALL PAYMENTS (LATEST FIRST)
+app.get('/payments', (req, res) => {
+
+  const sql = `
+    SELECT
+      p.paymentNumber,
+      p.amountPaid,
+      p.paymentDate,
+      p.recordNumber,
+      r.serviceCode,
+      r.plateNumber,
+      r.serviceDate,
+      s.serviceName,
+      s.servicePrice
+    FROM payment p
+    LEFT JOIN servicesrecord r ON p.recordNumber = r.recordNumber
+    LEFT JOIN services s ON r.serviceCode = s.serviceCode
+    ORDER BY p.paymentDate DESC
+  `;
+
+  db.query(sql, (err, result) => {
+
+    // ERROR
+    if (err) {
+
+      console.error(err);
+
+      return res.status(500).json({
+        success: false,
+        message: "Failed to fetch payments"
+      });
+
+    }
+
+    // SUCCESS
+    res.json(result);
+
+  });
+
+});
+
+app.get('/payment/:id', (req, res) => {
+  const { id } = req.params;
+
+  const sql = `
+    SELECT
+      p.*, 
+      r.recordNumber,
+      r.serviceCode,
+      r.plateNumber,
+      c.model,
+      s.serviceName,
+      s.servicePrice
+    FROM payment p
+    JOIN servicesrecord r ON p.recordNumber = r.recordNumber
+    LEFT JOIN services s ON r.serviceCode = s.serviceCode
+    LEFT JOIN car c ON r.plateNumber = c.plateNumber
+    WHERE p.paymentNumber = ?
+  `;
+
+  db.query(sql, [id], (err, result) => {
+    if (err) return res.status(500).json(err);
+
+    if (result.length === 0) {
+      return res.status(404).json({ message: "Payment not found" });
+    }
+
+    res.json(result[0]);
+  });
+});
+
+// UPDATE service
+app.put("/updateservice/:serviceCode", (req, res) => {
+  const { serviceCode } = req.params;
+  const { serviceName, servicePrice } = req.body;
+
+  const sql = `
+    UPDATE services
+    SET serviceName = ?, servicePrice = ?
+    WHERE serviceCode = ?
+  `;
+
+  db.query(sql, [serviceName, servicePrice, serviceCode], (err, result) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ message: "Update failed" });
+    }
+
+    return res.json({ message: "Service updated successfully" });
+  });
+});
+
+app.delete("/deleteservice/:serviceCode", (req, res) => {
+  const serviceCode = req.params.serviceCode;
+
+  const deletePayments = `
+    DELETE p
+    FROM payment p
+    JOIN servicesrecord sr ON p.recordNumber = sr.recordNumber
+    WHERE sr.serviceCode = ?
+  `;
+  const deleteRecords = "DELETE FROM servicesrecord WHERE serviceCode = ?";
+  const deleteService = "DELETE FROM services WHERE serviceCode = ?";
+
+  db.query(deletePayments, [serviceCode], (err) => {
+    if (err) return res.status(500).json(err);
+
+    db.query(deleteRecords, [serviceCode], (err2) => {
+      if (err2) return res.status(500).json(err2);
+
+      db.query(deleteService, [serviceCode], (err3, result) => {
+        if (err3) return res.status(500).json(err3);
+
+        return res.json({
+          message: "Service deleted successfully"
+        });
+      });
+    });
+  });
 });
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);

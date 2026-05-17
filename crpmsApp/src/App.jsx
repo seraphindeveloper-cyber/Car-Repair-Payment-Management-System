@@ -14,7 +14,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import CarForm from './components/CarForm';
 import SelectCar from './components/Selectcar';
 import AddService from './components/Addservice';
-
+import Bill from './components/Bill';
 
 function App() {
   return (
@@ -39,6 +39,7 @@ function App() {
             <Route path="/CarForm" element={<ProtectedRoute><CarForm /></ProtectedRoute>} />
             <Route path="/SelectCar" element={<ProtectedRoute><SelectCar /></ProtectedRoute>} />
             <Route path="/AddService" element={<ProtectedRoute><AddService /></ProtectedRoute>} />
+            <Route path="/bill/:id" element={<ProtectedRoute><Bill /></ProtectedRoute>} />
 
 
           </Routes>
